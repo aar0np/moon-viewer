@@ -24,21 +24,37 @@ import os
 from typing import Any, Optional
 
 from astrapy import DataAPIClient
-from astrapy.constants import VectorMetric
+from astrapy.api_options import APIOptions
+from astrapy.constants import Environment, VectorMetric
 from astrapy.info import CollectionDefinition, CollectionVectorOptions
+
+from astrapy.authentication import UsernamePasswordTokenProvider
 
 COLLECTION_NAME = os.environ["ASTRA_DB_COLLECTION"]
 VECTOR_DIMENSION = 768
 
 
 def _get_db():
-    """Return an authenticated Astra DB Database object."""
+    """Return an authenticated Astra DB or HCD Database object."""
     token = os.environ["ASTRA_DB_APPLICATION_TOKEN"]
     endpoint = os.environ["ASTRA_DB_API_ENDPOINT"]
     keyspace = os.environ.get("ASTRA_DB_KEYSPACE", "default_keyspace")
 
-    client = DataAPIClient(token)
-    db = client.get_database(endpoint, keyspace=keyspace)
+    isHCD = os.environ["USE_WITH_HCD"]
+
+    if isHCD is not None and isHCD.upper() == "TRUE":
+        localCAPath = os.environ["HCD_API_CA_PATH"]
+        apiOptions = APIOptions(
+            ca_cert_path=localCAPath,
+        )
+        client = DataAPIClient(
+            environment=Environment.HCD,
+            api_options=apiOptions
+        )
+    else:
+        client = DataAPIClient()
+
+    db = client.get_database(endpoint, token=token, keyspace=keyspace)
     return db
 
 

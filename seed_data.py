@@ -78,10 +78,10 @@ def seed():
         docs.append(doc)
         print(f"  [{i + 1:2d}/{len(features)}] {feat['name']}")
 
-    print("\nUpserting to Astra DB …")
+    print("\nUpserting to database …")
     upsert_features(docs)
     total = count_features()
-    print(f"Done — collection now contains {total} documents.")
+    print(f"Done - collection now contains {total} documents.")
 
 
 if __name__ == "__main__":

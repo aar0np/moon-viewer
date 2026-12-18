@@ -1,4 +1,6 @@
 .env
+.env.astra
+.env.hcd
 .DS_Store 
 
 # Python

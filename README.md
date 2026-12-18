@@ -50,7 +50,7 @@ modalities share the same Astra DB collection.
 | Requirement | Notes |
 |---|---|
 | Python 3.10 + | Tested with 3.11 |
-| DataStax Astra DB | Free tier sufficient — create a database at [astra.datastax.com](https://astra.datastax.com) |
+| DataStax Astra DB or HCD | Astra DB Free tier is sufficient — create a database at [astra.datastax.com](https://astra.datastax.com) |
 | ~4 GB disk | NASA-IBM LFM backbone checkpoint (≈ 350 MB) + model caches |
 | Optional: GPU | CUDA or MPS will speed up embedding; CPU works fine for this demo |
 
@@ -77,13 +77,15 @@ cp .env.example .env
 Your Astra DB **API Endpoint** and **Application Token** are found in the
 Astra DB Console → your database → Connect tab.
 
+If you are running DataStax HCD, be sure to set `USE_WITH_HCD` to "True" and `HCD_API_CA_PATH` as the path to a local copy of the cluster's CA certificate.
+
 ### 3 — Seed the database
 
 ```bash
 python seed_data.py
 ```
 
-This embeds 17 canonical lunar features (maria, craters, mountain ranges,
+This embeds 24 canonical lunar features (maria, craters, mountain ranges,
 Apollo landing sites) and upserts them into the `moon_features` Astra DB
 collection.  Re-running is safe — documents are replaced, not duplicated.
 
